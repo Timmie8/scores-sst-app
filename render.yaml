@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sst-stockscores
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CACHE_TTL
+        value: 300
+      - key: MAX_SCAN
+        value: 120
